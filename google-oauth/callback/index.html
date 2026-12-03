@@ -90,6 +90,38 @@
 
   <script>
     (function () {
+      var STRINGS = {
+        en: {
+          pageTitle: 'do-it · Connect Google',
+          forwardingTitle: 'Returning to do-it...',
+          forwardingDesc: 'Finishing your Google connection.',
+          openBtn: 'Open do-it',
+          helper: "If do-it didn't open, make sure the app is installed on this device, then tap the button above.",
+          invalidTitle: 'Invalid Request',
+          invalidDesc: 'No authorization result was found. Please connect Google from the do-it app settings.',
+          cancelledTitle: 'Google Connection Cancelled',
+          cancelledDesc: 'The connection was cancelled or failed. Return to do-it to try again.',
+        },
+        pt: {
+          pageTitle: 'do-it · Conectar o Google',
+          forwardingTitle: 'Voltando ao do-it...',
+          forwardingDesc: 'Finalizando a conexão com o Google.',
+          openBtn: 'Abrir o do-it',
+          helper: 'Se o do-it não abrir, confira se o app está instalado neste aparelho e toque no botão acima.',
+          invalidTitle: 'Solicitação inválida',
+          invalidDesc: 'Nenhum resultado de autorização foi encontrado. Conecte o Google pelas configurações do app do-it.',
+          cancelledTitle: 'Conexão com o Google cancelada',
+          cancelledDesc: 'A conexão foi cancelada ou falhou. Volte ao do-it para tentar de novo.',
+        },
+      };
+
+      // The page runs in the system browser outside any do-it session, so the synced language is unknown.
+      var navLang = (typeof navigator !== 'undefined' && ((navigator.languages && navigator.languages[0]) || navigator.language)) || '';
+      var lang = navLang.toLowerCase().slice(0, 2) === 'pt' ? 'pt' : 'en';
+      var t = STRINGS[lang];
+      if (document.documentElement) document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
       var params = new URLSearchParams(window.location.search);
       var titleEl = document.getElementById('title');
       var descEl = document.getElementById('description');
@@ -104,21 +136,24 @@
       });
 
       if (!forward.get('state') || (!forward.get('code') && !forward.get('error'))) {
-        if (titleEl) titleEl.textContent = 'Invalid Request';
-        if (descEl) descEl.textContent = 'No authorization result was found. Please connect Google from the do-it app settings.';
+        if (titleEl) titleEl.textContent = t.invalidTitle;
+        if (descEl) descEl.textContent = t.invalidDesc;
         return;
       }
 
       var targetUrl = 'doit://google-oauth?' + forward.toString();
-      if (forward.get('error')) {
-        if (titleEl) titleEl.textContent = 'Google Connection Cancelled';
-        if (descEl) descEl.textContent = 'The connection was cancelled or failed. Return to do-it to try again.';
-      }
+      var cancelled = !!forward.get('error');
+      if (titleEl) titleEl.textContent = cancelled ? t.cancelledTitle : t.forwardingTitle;
+      if (descEl) descEl.textContent = cancelled ? t.cancelledDesc : t.forwardingDesc;
       if (btnEl) {
         btnEl.setAttribute('href', targetUrl);
+        btnEl.textContent = t.openBtn;
         btnEl.classList.remove('hidden');
       }
-      if (helperEl) helperEl.classList.remove('hidden');
+      if (helperEl) {
+        helperEl.textContent = t.helper;
+        helperEl.classList.remove('hidden');
+      }
 
       try {
         window.location.href = targetUrl;

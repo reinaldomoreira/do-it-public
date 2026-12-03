@@ -99,6 +99,40 @@
 
   <script>
     (function () {
+      var STRINGS = {
+        en: {
+          pageTitle: 'do-it · Connect Alexa',
+          connectingTitle: 'Connecting to do-it...',
+          connectingDesc: 'Please wait while we return you to the application.',
+          openBtn: 'Open do-it',
+          helper: "If do-it didn't open automatically, click the button above.",
+          errorTitle: 'Account Linking Failed',
+          errorPrefix: 'Linking was cancelled or failed in Amazon',
+          returnBtn: 'Return to do-it',
+          invalidTitle: 'Invalid Request',
+          invalidDesc: 'No authorization code or error was found. Please initiate Alexa linking from the do-it app settings.',
+        },
+        pt: {
+          pageTitle: 'do-it · Conectar a Alexa',
+          connectingTitle: 'Conectando ao do-it...',
+          connectingDesc: 'Aguarde enquanto retornamos para o aplicativo.',
+          openBtn: 'Abrir o do-it',
+          helper: 'Se o do-it não abrir automaticamente, clique no botão acima.',
+          errorTitle: 'Falha na vinculação da conta',
+          errorPrefix: 'A vinculação foi cancelada ou falhou na Amazon',
+          returnBtn: 'Voltar ao do-it',
+          invalidTitle: 'Solicitação inválida',
+          invalidDesc: 'Nenhum código de autorização ou erro foi encontrado. Inicie a vinculação da Alexa pelas configurações do app do-it.',
+        },
+      };
+
+      var navLang = (typeof navigator !== 'undefined' && ((navigator.languages && navigator.languages[0]) || navigator.language)) || '';
+      var lang = navLang.toLowerCase().slice(0, 2) === 'pt' ? 'pt' : 'en';
+      var t = STRINGS[lang];
+
+      if (document.documentElement) document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
       var params = new URLSearchParams(window.location.search);
       var error = params.get('error');
       var code = params.get('code');
@@ -113,11 +147,11 @@
       if (error) {
         if (cardEl) cardEl.classList.add('error-card');
         if (titleEl) {
-          titleEl.textContent = 'Account Linking Failed';
+          titleEl.textContent = t.errorTitle;
           titleEl.classList.add('error-title');
         }
         if (descEl) {
-          var desc = 'Linking was cancelled or failed in Amazon';
+          var desc = t.errorPrefix;
           var detail = params.get('error_description');
           if (detail) {
             desc += ': ' + detail;
@@ -130,7 +164,7 @@
           var errorQuery = window.location.search.substring(1);
           var returnUrl = errorQuery ? 'doit://alexa-link?' + errorQuery : 'doit://alexa-link';
           btnEl.setAttribute('href', returnUrl);
-          btnEl.textContent = 'Return to do-it';
+          btnEl.textContent = t.returnBtn;
           btnEl.classList.remove('hidden');
         }
         return;
@@ -140,15 +174,15 @@
         var query = window.location.search.substring(1);
         var targetUrl = 'doit://alexa-link?' + query;
 
-        if (titleEl) titleEl.textContent = 'Connecting to do-it...';
-        if (descEl) descEl.textContent = 'Please wait while we return you to the application.';
+        if (titleEl) titleEl.textContent = t.connectingTitle;
+        if (descEl) descEl.textContent = t.connectingDesc;
         if (btnEl) {
           btnEl.setAttribute('href', targetUrl);
-          btnEl.textContent = 'Open do-it';
+          btnEl.textContent = t.openBtn;
           btnEl.classList.remove('hidden');
         }
         if (helperEl) {
-          helperEl.textContent = "If do-it didn't open automatically, click the button above.";
+          helperEl.textContent = t.helper;
           helperEl.classList.remove('hidden');
         }
 
@@ -160,8 +194,8 @@
         return;
       }
 
-      if (titleEl) titleEl.textContent = 'Invalid Request';
-      if (descEl) descEl.textContent = 'No authorization code or error was found. Please initiate Alexa linking from the do-it app settings.';
+      if (titleEl) titleEl.textContent = t.invalidTitle;
+      if (descEl) descEl.textContent = t.invalidDesc;
     })();
   </script>
 </body>

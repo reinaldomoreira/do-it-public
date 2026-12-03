@@ -72,10 +72,40 @@
   <script>
     // Browser fallback for linking started from the Alexa app when the do-it app did not open (not installed,
     // link unverified, Android < 12). It applies the same validation as the app and the alexa-link Edge Function
-    // (design 2026-10-31-alexa-app-initiated-linking, section 4) and forwards ONLY a request that passes every
+    // (docs/features/17-alexa-skill.md §2b) and forwards ONLY a request that passes every
     // rule to the constant Supabase authorize URL below, so it cannot be used as an open redirect.
-    // Keep these constants in sync with AlexaLinkConfig (app_shell) and the alexa-link secrets.
+    // Keep these constants in sync with AlexaLinkConfig (app_shell), alexaLink.ts,
+    // and oauth-consent (enforced by tooling/check_alexa_link_constants.mjs) and the alexa-link secrets.
     (function () {
+      var STRINGS = {
+        en: {
+          pageTitle: 'do-it · Link Alexa',
+          openingTitle: 'Opening sign-in...',
+          openingDesc: 'Taking you to the do-it sign-in to link Alexa.',
+          invalidTitle: 'Invalid link',
+          invalidDesc: 'This link is not valid. Start linking again from the Alexa app.',
+        },
+        pt: {
+          pageTitle: 'do-it · Vincular a Alexa',
+          openingTitle: 'Abrindo o login...',
+          openingDesc: 'Redirecionando para o login do do-it para vincular a Alexa.',
+          invalidTitle: 'Link inválido',
+          invalidDesc: 'Este link não é válido. Inicie a vinculação novamente pelo app da Alexa.',
+        },
+      };
+
+      var navLang = (typeof navigator !== 'undefined' && ((navigator.languages && navigator.languages[0]) || navigator.language)) || '';
+      var lang = navLang.toLowerCase().slice(0, 2) === 'pt' ? 'pt' : 'en';
+      var t = STRINGS[lang];
+
+      if (document.documentElement) document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      var titleEl = document.getElementById('title');
+      var descEl = document.getElementById('description');
+      if (titleEl) titleEl.textContent = t.openingTitle;
+      if (descEl) descEl.textContent = t.openingDesc;
+
       var CLIENT_ID = '297ac790-5987-4743-a33e-6a773b3e33aa';
       var REDIRECT_URIS = [
         'https://pitangui.amazon.com/api/skill/link/MF2VX876UUB50',
@@ -107,12 +137,15 @@
       }
 
       if (!isValid()) {
-        document.getElementById('card').classList.add('error-card');
+        var card = document.getElementById('card');
+        if (card) card.classList.add('error-card');
         var title = document.getElementById('title');
-        title.classList.add('error-title');
-        title.textContent = 'Invalid link';
-        document.getElementById('description').textContent =
-          'This link is not valid. Start linking again from the Alexa app.';
+        if (title) {
+          title.classList.add('error-title');
+          title.textContent = t.invalidTitle;
+        }
+        var desc = document.getElementById('description');
+        if (desc) desc.textContent = t.invalidDesc;
         return;
       }
 

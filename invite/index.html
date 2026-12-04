@@ -181,10 +181,17 @@
         helperEl.classList.remove('hidden');
       }
 
-      try {
-        window.location.href = targetUrl;
-      } catch (e) {
-        // The button above is the fallback.
+      // Desktop Firefox replaces the whole page with an "address wasn't understood" error when the
+      // scheme has no handler, hiding Get do-it. FxiOS (iOS) is WebKit and has no "Firefox" token.
+      var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+      var isDesktopFirefox = /Firefox/.test(ua) && !/Android|Mobile|Tablet/.test(ua);
+
+      if (!isDesktopFirefox) {
+        try {
+          window.location.href = targetUrl;
+        } catch (e) {
+          // The button above is the fallback.
+        }
       }
     })();
   </script>

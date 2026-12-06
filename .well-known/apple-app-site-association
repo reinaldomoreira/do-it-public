@@ -3,10 +3,12 @@
     "apps": [],
     "details": [
       {
-        "appID": "TEAM_ID.com.doit.do_it",
+        "appID": "TEAM_ID.com.doit.doIt",
         "paths": [
-          "/do-it-public/alexa-link*",
-          "/alexa-link*"
+          "/alexa-link*",
+          "/alexa-authorize*",
+          "/invite",
+          "/invite/"
         ]
       }
     ]

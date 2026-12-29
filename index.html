@@ -3,17 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do It</title>
+<title>Do It – Task list and planner</title>
+<meta name="description" content="Do It is a task manager that organizes your tasks and, if you choose, shows your Google Calendar events next to them and backs up your data to your Google Drive.">
 <style>
   body { font: 16px/1.6 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  h2 { margin-top: 2rem; font-size: 1.25rem; }
   @media (prefers-color-scheme: dark) { body { background: #121214; color: #e6e6ea; } a { color: #8da2ff; } }
 </style>
 </head>
 <body>
+<p><a href="#pt-BR">Português (Brasil)</a></p>
+
 <h1>Do It</h1>
-<p>Cross-platform task list app.</p>
+<p><strong>Do It is a task manager (to-do list and planner).</strong> Its purpose is to help you capture tasks, organize them and get them done, alone or with other people, with your tasks synced across your devices.</p>
+<p>Available on <a href="https://play.google.com/store/apps/details?id=com.doit.do_it">Android</a>, Windows and Linux.</p>
+
+<h2>What you can do</h2>
+<ul>
+  <li>Add tasks by typing or speaking, such as "Team sync tomorrow at 3pm".</li>
+  <li>Organize them in sections, subtasks, labels and priorities, in list, board or calendar views.</li>
+  <li>Get reminders by time or place, with repeating tasks.</li>
+  <li>Share sections with other people.</li>
+  <li>Track habits and use a focus timer.</li>
+  <li>Work offline and sync when you are back online.</li>
+</ul>
+
+<h2>How Do It uses your Google data</h2>
+<p>You sign in with your Google account, and Do It receives your name, email address and profile picture to create your account. Google Calendar and Google Drive access are optional. Each one is requested only when you turn the feature on.</p>
+<ul>
+  <li><strong>Show calendar events</strong> (<code>calendar.calendarlist.readonly</code>, <code>calendar.events.readonly</code>): lists your calendars so you can choose which to show, and displays their events, read-only, next to your tasks. Do It never changes these events. They are kept only on your device.</li>
+  <li><strong>Add tasks to a do-it calendar</strong> (<code>calendar.app.created</code>, <code>calendar.calendarlist.readonly</code>): creates a separate calendar named "do-it" and writes your dated tasks to it as events. It cannot change your other calendars.</li>
+  <li><strong>Back up to Google Drive</strong> (<code>drive.file</code> or <code>drive.appdata</code>): saves a backup of your data in your own Drive. Do It cannot read your other Drive files.</li>
+</ul>
+<p>Do It does not sell Google user data, use it for advertising, or use it to train AI models. Its use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. You can revoke access at any time in your <a href="https://myaccount.google.com/connections">Google Account</a>.</p>
+
+<hr>
+
+<section id="pt-BR" lang="pt-BR">
+<h2>Do It em português</h2>
+<p><strong>O Do It é um gerenciador de tarefas (lista de afazeres e planejador).</strong> Ele serve para registrar, organizar e concluir tarefas, sozinho ou com outras pessoas, sincronizadas entre os seus aparelhos. Disponível para Android, Windows e Linux.</p>
+<p><strong>Uso dos dados do Google:</strong> você entra com a conta Google (nome, e-mail e foto). O acesso ao Google Agenda e ao Google Drive é opcional e pedido só quando você liga o recurso: mostrar os eventos da agenda junto das tarefas (somente leitura), criar a agenda "do-it" com as tarefas com data, e salvar um backup no seu próprio Drive. Os dados do Google não são vendidos, usados em publicidade nem para treinar IA.</p>
+</section>
+
+<hr>
 <ul>
   <li><a href="privacy/">Privacy Policy</a> · <a href="privacy/pt-BR.html">Política de Privacidade</a></li>
+  <li><a href="delete-account/">Delete your account</a></li>
   <li>Contact: <a href="mailto:rmsmaster2@gmail.com">rmsmaster2@gmail.com</a></li>
 </ul>
 </body>

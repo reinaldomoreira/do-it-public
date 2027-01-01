@@ -57,7 +57,7 @@
       display: inline-block;
       width: 100%;
       padding: 12px 20px;
-      background-color: #4c7dff;
+      background-color: #3b6be8;
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
@@ -144,6 +144,9 @@
       var btnEl = document.getElementById('action-btn');
       var getBtnEl = document.getElementById('get-btn');
       var helperEl = document.getElementById('helper-text');
+
+      // A second invite link opened in this tab changes only the fragment, which does not load the page.
+      window.addEventListener('hashchange', function () { window.location.reload(); });
 
       var rawHash = (window.location.hash || '').replace(/^#/, '');
       var params = new URLSearchParams(rawHash);
